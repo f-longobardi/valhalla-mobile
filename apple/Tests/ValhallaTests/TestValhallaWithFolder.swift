@@ -45,7 +45,7 @@ final class TestValhallaWithFolder: XCTestCase {
             directionsOptions: DirectionsOptions(units: .mi)
         )
         
-        let response = try valhalla.route(request: request)
+      let response = try valhalla.route(request: request) as! ValhallaModels.RouteResponse
 
         XCTAssertEqual(response.trip.statusMessage, "Found route between points")
         XCTAssertEqual(response.trip.legs.first?.shape, "sarhhAlthqnERzHxDvsAx@fa@c@|[uDpn@iJ~h@sMte@yQxd@oUl^ei@nm@sq@rx@sqAzvA}LfN_OdLsZrRo|@l\\ea@jReWbQoSjXiIvKyPf[cJrPaCnEsBfEup@ltAyS|b@oUp`@m~@fuA}\\fa@iQ|NqFtEw_@xSkl@pRc~@bV_a@`H{Qt@oNi@qUsFq|@q]qMsGw]{VqUeTsSmV_Uud@iOqc@ae@idBmXu|@_P}e@oLsWyMcRqNcLoNeIgMyEuOoDgLq@iUg@cVpAm]pFed@`NkWjJ_XjPwQlToOpX{K`^wF~Y_Gfz@wKjcB{Adg@b@nc@nB|UvDvWrJj^z`B`hDtQnYbMdR`p@lq@n^hh@|}AloC~Oja@~Id^~G|g@vBxe@]ji@{Efa@yLzm@sUpi@eQpX_`@ve@}^vc@utAz~AuWpZuLjMsR~I{RlFqU[ic@wLu}Aux@{]gP}WaHua@uE}a@bB{N`Cca@pQe[|WyRjYoPj_@{XfhAiK~`AsDbhAEbt@vFnqA~Fvp@~Lbr@nNf^hR|XvYrXfSpL~TlH~UtElXpItUhKl\\vS~W|W~Zrl@rQpq@jCpW`@vY}Ani@kAvYi@zY|Aph@pBzo@nBxg@fApQhBbPrClMfFjOxIrPzHbKvUvXdIxJ`HhJnInMlG`M`CnGrCfJhClL|@lHnApNb@tRSpSg@fKo@|GuCfPoCfKuCnIcFlLqFnJkHbJkF~EeIbGgL`GoIzCuGtAwGlA{FZgJLiJ_@}K_BgJ}BwJgE{JaGqS_O{hAuz@oxAcdAeNiFq^eI{AQ")
