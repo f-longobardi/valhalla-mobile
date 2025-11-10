@@ -58,7 +58,7 @@ public final class Valhalla: ValhallaProviding {
       let response = try JSONDecoder().decode(ValhallaModels.RouteResponse.self, from: resultData)
       return .json(response)  // Using enum case
     case .osrm:
-      let response = try JSONDecoder().decode(OSRMRouteResponse.self, from: resultData)
+      let response = try JSONDecoder().decode(RouteResponse.self, from: resultData)
       return .osrm(response)   // Using enum case
     default:
       preconditionFailure("Unhandled format: \(String(describing: request.directionsOptions?.format))")
